@@ -35,12 +35,10 @@ assert.throws(() => generateLabels({ order: '', prefix: 'X', start: 1, quantity:
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const portfolio = readFileSync(resolve(directory, '../index.html'), 'utf8');
-const destinations = ["https://rudiiyanto.github.io/hardware-management/", "https://rudiiyanto.github.io/print-label-system/", "https://rudiiyanto.github.io/reffil-automation/", "https://rudiiyanto.github.io/email/"];
-for (const url of destinations) {
-  assert(portfolio.includes(`href="${url}"`), `Missing public project destination: ${url}`);
-}
-assert(!/href="demos\/index.html/.test(portfolio), 'Project links must open published demos');
-assert.equal([...portfolio.matchAll(/<a class="project-folder/g)].length, 4, 'All Work cards must be direct navigation links');
+const projectIds = [...portfolio.matchAll(/data-project-link="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(new Set(projectIds), new Set(['giken', 'hardware', 'bluetti', 'refill']));
+assert.equal([...portfolio.matchAll(/<button class="project-folder/g)].length, 4, 'Work cards must open detail dialogs');
+assert(!/href="https:\/\/rudiiyanto.github.io\/(email|hardware-management|print-label-system|reffil-automation)/.test(portfolio), 'Project cards must stay in the portfolio');
 assert(existsSync(resolve(directory, 'index.html')));
 assert(!/\bfetch\s*\(/.test(readFileSync(resolve(directory, 'demo.js'), 'utf8')), 'The portfolio demo must not contact production services');
-console.log('PASS: CSV parsing and formula protection; part matching, unmatched and padding rows; label ranges; all four demo entry links; no production network calls.');
+console.log('PASS: CSV parsing and formula protection; part matching, unmatched and padding rows; label ranges; all four project detail entry points; no production network calls.');

@@ -2634,6 +2634,73 @@ dialog.is-closing::backdrop {
   background:#f4f7fc;
 }
 .project-folder .project-image img { object-fit:contain;object-position:center; }
+
+/* The selected Work card remains identifiable after the arrival animation. */
+.project-folder.is-selected {
+  outline:3px solid var(--folder);
+  outline-offset:6px;
+  box-shadow:0 16px 48px #00000030,0 0 0 10px color-mix(in srgb,var(--folder) 12%,transparent);
+}
+.project-selected-label {
+  position:absolute;top:14px;right:14px;z-index:1;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 10px;border-radius:100px;
+  background:var(--folder);color:var(--ink);font-size:9px;font-weight:800;letter-spacing:.08em;
+  box-shadow:0 4px 14px #00000012;opacity:0;visibility:hidden;
+  transition:opacity .24s,visibility .24s;
+}
+.project-selected-label::before { content:'';width:5px;height:5px;border-radius:50%;background:currentColor; }
+.project-blue .project-selected-label { color:#fff; }
+.project-folder.is-selected .project-selected-label { opacity:1;visibility:visible; }
+.project-folder:focus-visible { outline:3px solid var(--text);outline-offset:6px; }
+.project-folder.is-selected:focus-visible { outline-color:var(--folder); }
+#project-selection-status { color:var(--muted);text-align:right; }
+
+/* Application overview dialog: purpose, operating workflow, and technology. */
+#project-dialog { width:min(980px,calc(100% - 32px));border-radius:24px;overflow-x:hidden;overflow-y:auto; }
+#project-dialog .dialog-toolbar { padding:15px 26px; }
+.dialog-hero { display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;padding:28px;align-items:center; }
+.dialog-hero>* { min-width:0; }
+.dialog-visual { overflow:hidden;border-radius:16px;background:#eef4fc;border:1px solid var(--line); }
+.dialog-visual #dialog-image { display:block;aspect-ratio:4/3;height:auto;max-height:none;width:100%;object-fit:contain; }
+.dialog-intro h2 { font-size:clamp(27px,3vw,38px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 15px; }
+.dialog-intro>p { font-size:15px;line-height:1.75;color:var(--muted); }
+.dialog-intro .dialog-tags { gap:6px;margin:18px 0 0; }
+.dialog-intro .dialog-tags span { font-size:11px;padding:5px 9px;border-radius:7px;color:var(--text);background:color-mix(in srgb,var(--blue) 7%,transparent); }
+#project-dialog .dialog-content { padding:0 28px 28px; }
+#project-dialog .dialog-content h3 { font-size:17px;letter-spacing:-.02em;margin:0 0 14px; }
+#project-dialog .dialog-content p { font-size:14px;line-height:1.8;color:var(--muted); }
+.dialog-purpose { padding:23px 25px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--blue) 5%,transparent); }
+.dialog-detail-grid { display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin:30px 0; }
+#project-dialog .dialog-workflow { margin:0;padding:0;list-style:none; }
+#project-dialog .dialog-workflow li { display:grid;grid-template-columns:30px 1fr;gap:12px;position:relative;padding:0 0 22px; }
+#project-dialog .dialog-workflow li:last-child { padding-bottom:0; }
+.dialog-workflow li:not(:last-child)::before { content:'';position:absolute;top:33px;bottom:6px;left:14px;width:1px;background:var(--line); }
+.workflow-number { display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--blue) 9%,transparent);font-size:10px;font-weight:700;color:var(--blue); }
+.dialog-workflow strong { display:block;font-size:14px;line-height:1.5;margin:3px 0 5px; }
+#project-dialog .dialog-workflow p { font-size:13px;line-height:1.8; }
+.dialog-capabilities { padding:22px;border:1px solid var(--line);border-radius:15px;align-self:start; }
+#project-dialog .dialog-capabilities ul { list-style:none;padding:0;margin:0;font-size:13px;line-height:1.8; }
+#project-dialog .dialog-capabilities li { position:relative;padding:0 0 14px 17px; }
+#project-dialog .dialog-capabilities li:last-child { padding-bottom:0; }
+.dialog-capabilities li::before { content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:2px;background:var(--blue); }
+.dialog-architecture { border-top:1px solid var(--line);padding:24px 0; }
+.dialog-architecture .eyebrow { display:block;margin-bottom:10px; }
+#project-dialog .dialog-pagination { padding:17px 26px;gap:12px;background:var(--sheet-alt); }
+#project-dialog .dialog-pagination button { font-size:11px;padding:8px 0; }
+@media(max-width:700px) {
+  #project-dialog { width:calc(100% - 20px);border-radius:18px; }
+  #project-dialog .dialog-toolbar { padding:12px 18px;gap:14px; }
+  #project-dialog .dialog-toolbar .eyebrow { font-size:9px;max-width:70%; }
+  .dialog-hero { grid-template-columns:1fr;gap:22px;padding:20px; }
+  .dialog-visual { max-width:300px;width:100%;margin:auto; }
+  .dialog-intro h2 { font-size:30px; }
+  #project-dialog .dialog-content { padding:0 20px 24px; }
+  .dialog-purpose { padding:19px; }
+  .dialog-detail-grid { grid-template-columns:1fr;gap:24px;margin:26px 0; }
+  #project-dialog .dialog-pagination { padding:12px 18px; }
+  #project-selection-status { max-width:52%; }
+}
 .work-filters {
   display:flex;
   align-items:center;

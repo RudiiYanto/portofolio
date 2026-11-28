@@ -73,3 +73,59 @@ closeContext.playMotion = () => null;
 await closeContext.closeProject();
 assert.equal(closes, 2, 'Without motion the modal must close immediately');
 console.log('PASS: Repeated modal close actions and immediate close without motion.');
+
+// Cover navigation must restore all four cards, select one, and respect reduced motion.
+const projectSource = script.slice(script.indexOf('const projectData ='), script.indexOf('const processData ='));
+const projects = JSON.parse(new Script(projectSource + '\nJSON.stringify(projectData)').runInNewContext());
+assert.equal(projects.length, 4);
+for (const project of projects) {
+  assert(project.purpose && project.architecture && project.tags.length >= 5);
+  assert.equal(project.workflow.length, 4);
+  assert(project.workflow.every(step => step.title && step.description));
+}
+const cards = projects.map(project => ({
+  dataset: { project: project.id }, selected: false, focusOptions: null, scrollOptions: null,
+  classList: { toggle(name, selected) { this.selected = selected; }, contains() { return this.selected; } },
+  focus(options) { this.focusOptions = options; }, scrollIntoView(options) { this.scrollOptions = options; },
+  querySelector() { return {}; }
+}));
+const links = projects.map(project => ({ dataset: { projectLink: project.id }, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute(name) { delete this.attributes[name]; } }));
+const selectionStatus = {};
+const observers = [];
+let filterReset = 0, selectionMotions = 0;
+const selectionPreference = { matches: false };
+class SelectionObserver {
+  constructor(callback) { this.callback = callback; observers.push(this); }
+  observe() {} disconnect() { this.disconnected = true; }
+}
+const selectionContext = {
+  projectData: projects, reducedMotion: selectionPreference,
+  document: { querySelectorAll: selector => selector === '[data-project]' ? cards : links, getElementById: () => selectionStatus },
+  location: { hash: '' }, history: { pushState() {} },
+  window: { IntersectionObserver: SelectionObserver }, IntersectionObserver: SelectionObserver,
+  filterProjects(category) { assert.equal(category, 'all'); filterReset++; },
+  playMotion() { if (!selectionPreference.matches) selectionMotions++; }
+};
+const selectionSource = script.slice(script.indexOf('let selectionObserver;'), script.indexOf("document.querySelectorAll('[data-project-link]').forEach(link => link.addEventListener"));
+new Script(selectionSource).runInNewContext(selectionContext);
+selectionContext.selectProject('hardware', { scroll: true });
+assert.equal(filterReset, 1);
+assert.equal(cards.filter(card => card.classList.contains('is-selected')).length, 1);
+assert.equal(cards[1].focusOptions.preventScroll, true);
+assert.equal(cards[1].scrollOptions.behavior, 'smooth');
+assert.equal(links[1].attributes['aria-current'], 'true');
+assert.match(selectionStatus.textContent, /HARDWARE MANAGEMENT/);
+observers[0].callback([{ isIntersecting: true }]);
+assert.equal(selectionMotions, 2);
+selectionContext.selectProject('giken', { scroll: true });
+selectionContext.selectProject('refill', { scroll: true });
+const latest = observers.at(-1);
+observers[1].callback([{ isIntersecting: true }]);
+assert(!latest.disconnected, 'An old scroll callback must not cancel the new selection');
+assert.equal(selectionMotions, 2, 'An old callback must not animate the wrong card');
+selectionPreference.matches = true;
+selectionContext.selectProject('bluetti', { scroll: true });
+assert.equal(cards[2].scrollOptions.behavior, 'auto');
+assert.equal(links.filter(link => link.attributes['aria-current']).length, 1);
+assert.equal(selectionMotions, 2);
+console.log('PASS: Four detailed project overviews; Cover selection, filter reset, arrival animation, rapid selection and reduced-motion scrolling.');

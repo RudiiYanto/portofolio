@@ -21,10 +21,171 @@ function playMotion(element, keyframes, options = {}) {
 }
 
 const projectData = [
-  { id: 'giken', demoUrl: 'https://rudiiyanto.github.io/email/', title: 'Giken Cloud', category: 'Email workspace', image: 'assets/project-thumbnails/email.svg', description: 'A native Windows email client with a WinForms shell, a WebView2 interface, and a C# backend. The browser demo lets visitors read sample messages, search the inbox, compose drafts, and simulate sending email.', tags: ['C#', '.NET 8', 'WinForms', 'WebView2', 'SQLite'], features: ['Email workflows and PST import for existing mail archives.', 'Real-time chat alongside the desktop email experience.', 'An IPC bridge connecting the web interface to native functionality.', 'A self-healing auto-updater for deployment and maintenance.'] },
-  { id: 'hardware', demoUrl: 'https://rudiiyanto.github.io/hardware-management/', title: 'Hardware Management', category: 'Hardware management', image: 'assets/project-thumbnails/hardware.svg', description: 'A Next.js and React asset management system backed by MySQL. The browser demo presents sample inventory, asset creation, repair status, and equipment requests without connecting to the original database.', tags: ['Next.js 16', 'React 19', 'TypeScript', 'MySQL'], features: ['Hardware inventory organized by category and department.', 'QR-code labels for identifying and tracking physical assets.', 'Maintenance schedules and ribbon consumption tracking.', 'Equipment requests, repair tracking, reports, and activity history.'] },
-  { id: 'bluetti', demoUrl: 'https://rudiiyanto.github.io/print-label-system/', title: 'Multi-Project Label Printing', category: 'Label System', image: 'assets/project-thumbnails/labels.svg', description: 'A C# and WPF production label system supporting multiple project workflows, new label generation, reprint requests, and history. The browser demo uses fictional projects and serial numbers to demonstrate generation, preview, and reprinting.', tags: ['C#', '.NET 9', 'WPF', 'MySQL', 'SQLite'], features: ['Project and model selection for multiple label workflows.', 'New print generation with serial allocation and work-order data.', 'Serial-based reprint requests and print history.', 'Master-data validation and production print-file output.'] },
-  { id: 'refill', demoUrl: 'https://rudiiyanto.github.io/reffil-automation/', title: 'Material Refill Automation', category: 'Material refill automation', image: 'assets/project-thumbnails/refill.svg', description: 'A Windows Forms tool that matches a loading-list CSV to an Excel part list and generates a refill database CSV. The browser demo offers sample CSV inputs, matching by part number, line selection, and downloadable results.', tags: ['C#', '.NET Framework 4.8', 'ClosedXML', 'CsvHelper'], features: ['Combines part-list data with loading-list machine, slot, and designator data.', 'Resolves substitute parts and supplier information.', 'Supports line selection, 70/100-row padding, and a Bluetti output format.', 'Exports a refill CSV through an asynchronous processing workflow.'] }
+  {
+    "id": "giken",
+    "title": "Giken Cloud",
+    "category": "Email workspace",
+    "image": "assets/project-thumbnails/email.svg",
+    "description": "A Windows email and collaboration application that brings everyday communication into one desktop workspace.",
+    "tags": [
+      "C#",
+      "JavaScript",
+      "HTML / CSS",
+      ".NET 8",
+      "WinForms",
+      "WebView2",
+      "MailKit",
+      "SQLite"
+    ],
+    "features": [
+      "Email workflows and PST import for existing mail archives.",
+      "Real-time chat alongside the desktop email experience.",
+      "An IPC bridge connecting the web interface to native functionality.",
+      "A self-healing auto-updater for deployment and maintenance."
+    ],
+    "purpose": "Helps employees manage email, access existing mail archives, and communicate with colleagues through a consistent desktop interface.",
+    "workflow": [
+      {
+        "title": "Connect an email account",
+        "description": "Configure the account and open the mailbox inside the desktop application."
+      },
+      {
+        "title": "Read, organize, and respond",
+        "description": "Browse folders, search conversations, compose messages, and reply to incoming email."
+      },
+      {
+        "title": "Bring communication together",
+        "description": "Import existing PST archives when needed and use integrated chat alongside email."
+      },
+      {
+        "title": "Maintain the desktop experience",
+        "description": "Local storage, native integrations, and an automatic update workflow support daily use."
+      }
+    ],
+    "architecture": "C# and .NET 8 power the Windows Forms application. A WebView2 interface built with JavaScript, HTML, and CSS communicates with native services through an IPC bridge. MailKit handles email services, while SQLite supports local storage."
+  },
+  {
+    "id": "hardware",
+    "title": "Hardware Management",
+    "category": "Hardware management",
+    "image": "assets/project-thumbnails/hardware.svg",
+    "description": "A web application for managing hardware inventory, equipment requests, maintenance, and IT asset reporting.",
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS",
+      "MySQL"
+    ],
+    "features": [
+      "Hardware inventory organized by category and department.",
+      "QR-code labels for identifying and tracking physical assets.",
+      "Maintenance schedules and ribbon consumption tracking.",
+      "Equipment requests, repair tracking, reports, and activity history."
+    ],
+    "purpose": "Provides a shared view of company equipment, its assignment, condition, repair status, and maintenance needs, helping IT teams maintain consistent records throughout the equipment lifecycle.",
+    "workflow": [
+      {
+        "title": "Organize the inventory",
+        "description": "Define equipment categories, custom asset fields, and departments."
+      },
+      {
+        "title": "Register and assign assets",
+        "description": "Add equipment records, record specifications and ownership, and generate QR labels for identification."
+      },
+      {
+        "title": "Manage requests and maintenance",
+        "description": "Review equipment requests, update repair information, and schedule or complete maintenance tasks."
+      },
+      {
+        "title": "Review operations and reporting",
+        "description": "Monitor the dashboard, activity history, ribbon consumption, and inventory reports."
+      }
+    ],
+    "architecture": "TypeScript, JavaScript, React 19, and Tailwind CSS form the interface within Next.js 16. Server API routes handle application workflows and connect to MySQL for persistent inventory, request, and maintenance records."
+  },
+  {
+    "id": "bluetti",
+    "title": "Multi-Project Label Printing",
+    "category": "Label System",
+    "image": "assets/project-thumbnails/labels.svg",
+    "description": "A Windows production labeling application supporting multiple projects, label generation, controlled reprinting, and print history.",
+    "tags": [
+      "C#",
+      ".NET 9",
+      "WPF",
+      "XAML",
+      "MySQL",
+      "SQLite"
+    ],
+    "features": [
+      "Project and model selection for multiple label workflows.",
+      "New print generation with serial allocation and work-order data.",
+      "Serial-based reprint requests and print history.",
+      "Master-data validation and production print-file output."
+    ],
+    "purpose": "Helps production teams create labels from the correct project, model, and work-order information while maintaining serial-number consistency and records for production traceability.",
+    "workflow": [
+      {
+        "title": "Select the production context",
+        "description": "Choose the project, product model, and relevant work order."
+      },
+      {
+        "title": "Validate the required information",
+        "description": "Check master data and project-specific requirements before generating a label batch."
+      },
+      {
+        "title": "Generate and print labels",
+        "description": "Allocate serial information and prepare label output for the selected production workflow."
+      },
+      {
+        "title": "Trace and reprint",
+        "description": "Review print history and request replacement labels using existing serial information."
+      }
+    ],
+    "architecture": "Built in C# on .NET 9 with a WPF and XAML desktop interface. MySQL and SQLite support the data workflows, while project-specific catalogs and print-output logic define each production labeling format."
+  },
+  {
+    "id": "refill",
+    "title": "Material Refill Automation",
+    "category": "Material refill automation",
+    "image": "assets/project-thumbnails/refill.svg",
+    "description": "A Windows utility that combines part-list and loading-list information to prepare material refill CSV files for production.",
+    "tags": [
+      "C#",
+      ".NET Framework 4.8",
+      "Windows Forms",
+      "ClosedXML",
+      "CsvHelper"
+    ],
+    "features": [
+      "Combines part-list data with loading-list machine, slot, and designator data.",
+      "Resolves substitute parts and supplier information.",
+      "Supports line selection, 70/100-row padding, and a Bluetti output format.",
+      "Exports a refill CSV through an asynchronous processing workflow."
+    ],
+    "purpose": "Reduces repetitive preparation of refill data by matching loading records to component information and assembling the output required for the selected production line and project workflow.",
+    "workflow": [
+      {
+        "title": "Load the source files",
+        "description": "Select the Excel part list and the loading-list CSV containing machine, slot, and designator information."
+      },
+      {
+        "title": "Match and enrich the records",
+        "description": "Match part numbers, resolve supplier and substitute information, and derive component quantities from designators."
+      },
+      {
+        "title": "Choose the output settings",
+        "description": "Set the production line and select the applicable row-padding or project-format options."
+      },
+      {
+        "title": "Generate the refill file",
+        "description": "Process the records and export the resulting CSV for the next step in the production workflow."
+      }
+    ],
+    "architecture": "Developed in C# with Windows Forms on .NET Framework 4.8. ClosedXML reads the Excel part list, CsvHelper supports CSV processing, and the transformation logic produces the refill output."
+  }
 ];
 
 const processData = [
@@ -144,8 +305,18 @@ function showProject(index) {
   const project = projectData[currentProject];
   document.getElementById('dialog-title').textContent = project.title;
   document.getElementById('dialog-category').textContent = project.category;
-  document.getElementById('dialog-demo').href = project.demoUrl;
   document.getElementById('dialog-description').textContent = project.description;
+  document.getElementById('dialog-purpose').textContent = project.purpose;
+  document.getElementById('dialog-architecture').textContent = project.architecture;
+  document.getElementById('dialog-workflow').replaceChildren(...project.workflow.map((step, index) => {
+    const item = document.createElement('li');
+    const number = document.createElement('span'); number.className = 'workflow-number'; number.textContent = String(index + 1).padStart(2, '0'); number.setAttribute('aria-hidden', 'true');
+    const copy = document.createElement('div');
+    const title = document.createElement('strong'); title.textContent = step.title;
+    const description = document.createElement('p'); description.textContent = step.description;
+    copy.append(title, description); item.append(number, copy); return item;
+  }));
+  selectProject(project.id);
   const image = document.getElementById('dialog-image'); image.src = project.image; image.alt = `${project.title} project preview`;
   document.getElementById('dialog-tags').replaceChildren(...project.tags.map(text => {
     const tag = document.createElement('span'); tag.textContent = text; return tag;
@@ -163,6 +334,50 @@ function showProject(index) {
     playMotion(image, [{ opacity: 0.35, scale: 0.98 }, { opacity: 1, scale: 1 }], { duration: 440 });
   }
 }
+// Cover folders locate a card; Work cards open the application overview.
+let selectionObserver;
+function selectProject(projectId, { scroll = false } = {}) {
+  const cards = [...document.querySelectorAll('[data-project]')];
+  const card = cards.find(item => item.dataset.project === projectId);
+  const project = projectData.find(item => item.id === projectId);
+  if (!card || !project) return;
+  selectionObserver?.disconnect();
+  if (scroll) filterProjects('all');
+  cards.forEach(item => item.classList.toggle('is-selected', item === card));
+  document.querySelectorAll('[data-project-link]').forEach(link => {
+    if (link.dataset.projectLink === projectId) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById('project-selection-status').textContent = `SELECTED / ${project.title.toUpperCase()}`;
+  const animateSelection = () => {
+    playMotion(card, [{ opacity: 0.7, scale: 0.96, translate: '0 16px' }, { opacity: 1, scale: 1, translate: '0 0' }], { duration: 640 });
+    playMotion(card.querySelector('.project-selected-label'), [{ opacity: 0, translate: '0 -8px', scale: 0.9 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 420, delay: 160 });
+  };
+  if (scroll) {
+    if (location.hash !== '#work') history.pushState(null, '', '#work');
+    card.focus({ preventScroll: true });
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (card.classList.contains('is-selected') && entries.some(entry => entry.isIntersecting)) { observer.disconnect(); animateSelection(); }
+      }, { threshold: 0.35 });
+      selectionObserver = observer;
+      observer.observe(card);
+    } else animateSelection();
+    card.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  }
+}
+document.querySelectorAll('[data-project-link]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  selectProject(link.dataset.projectLink, { scroll: true });
+}));
+document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
+  showProject(projectData.findIndex(project => project.id === button.dataset.project));
+  dialogClosing = false;
+  dialog.classList.remove('is-closing');
+  dialog.showModal();
+  playMotion(dialog, [{ opacity: 0, translate: '0 28px', scale: 0.97 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 440 });
+}));
+
 async function closeProject() {
   if (!dialog.open || dialogClosing) return;
   dialogClosing = true;
@@ -273,7 +488,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
 
 // A short press response and a local light bloom work with mouse, touch, and keyboard.
 document.addEventListener('click', event => {
-  const control = event.target.closest('button, .nav-links a, .name-sticker, .small-link, .write-button, summary');
+  const control = event.target.closest('button, .cover-folder, .nav-links a, .name-sticker, .small-link, .write-button, summary');
   if (!control || reducedMotion.matches) return;
   const isFolder = control.matches('.cover-folder, .project-folder');
   playMotion(control, [
