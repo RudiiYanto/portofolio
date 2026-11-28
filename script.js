@@ -296,6 +296,15 @@ document.querySelectorAll('[role="tablist"]').forEach(group => group.addEventLis
   tabs[next].focus(); tabs[next].click();
 }));
 
+function gmailComposeUrl(subject) {
+  const url = new URL('https://mail.google.com/mail/');
+  url.searchParams.set('view', 'cm');
+  url.searchParams.set('fs', '1');
+  url.searchParams.set('to', 'rudiyantozone@gmail.com');
+  url.searchParams.set('su', subject);
+  return url.href;
+}
+
 const dialog = document.getElementById('project-dialog');
 let currentProject = 0;
 let dialogClosing = false;
@@ -303,6 +312,7 @@ function showProject(index) {
   const direction = index < currentProject ? -1 : 1;
   currentProject = (index + projectData.length) % projectData.length;
   const project = projectData[currentProject];
+  document.getElementById('discuss-project').href = gmailComposeUrl(`Project Discussion - ${project.title}`);
   document.getElementById('dialog-title').textContent = project.title;
   document.getElementById('dialog-category').textContent = project.category;
   document.getElementById('dialog-description').textContent = project.description;

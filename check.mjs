@@ -129,3 +129,20 @@ assert.equal(cards[2].scrollOptions.behavior, 'auto');
 assert.equal(links.filter(link => link.attributes['aria-current']).length, 1);
 assert.equal(selectionMotions, 2);
 console.log('PASS: Four detailed project overviews; Cover selection, filter reset, arrival animation, rapid selection and reduced-motion scrolling.');
+
+// Gmail links preserve the recipient and project-specific subject, including URL punctuation.
+const gmailContext = { URL };
+new Script(script.slice(script.indexOf('function gmailComposeUrl('), script.indexOf("const dialog = document.getElementById('project-dialog');"))).runInNewContext(gmailContext);
+for (const title of [...projects.map(project => project.title), 'C# / Labels & Traceability']) {
+  const subject = `Project Discussion - ${title}`;
+  const url = new URL(gmailContext.gmailComposeUrl(subject));
+  assert.equal(url.origin, 'https://mail.google.com');
+  assert.equal(url.searchParams.get('view'), 'cm');
+  assert.equal(url.searchParams.get('to'), 'rudiyantozone@gmail.com');
+  assert.equal(url.searchParams.get('su'), subject);
+}
+const contactLink = html.match(/class="write-button" href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+assert.equal(new URL(contactLink).searchParams.get('su'), 'Portfolio Inquiry - Rudi Yanto');
+assert.equal(new URL(contactLink).searchParams.get('to'), 'rudiyantozone@gmail.com');
+assert(script.includes("document.getElementById('discuss-project').href = gmailComposeUrl(`Project Discussion - ${project.title}`)"));
+console.log('PASS: Gmail compose recipient, general subject, project subjects and URL encoding.');
