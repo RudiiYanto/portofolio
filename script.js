@@ -249,10 +249,6 @@ function filterProjects(category) {
   document.getElementById('project-count').textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'PROJECT' : 'PROJECTS'} / ${label}`;
 }
 filters.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
-document.querySelectorAll('[data-filter-link]').forEach(button => button.addEventListener('click', () => {
-  filterProjects(button.dataset.filterLink);
-  location.hash = 'work';
-}));
 
 let currentStep = 0;
 const stepTabs = [...document.querySelectorAll('[data-step]')];
@@ -498,7 +494,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
 
 // A short press response and a local light bloom work with mouse, touch, and keyboard.
 document.addEventListener('click', event => {
-  const control = event.target.closest('button, .cover-folder, .nav-links a, .name-sticker, .small-link, .write-button, summary');
+  const control = event.target.closest('button, .cover-folder, .project-shortcut, .nav-links a, .name-sticker, .small-link, .write-button, summary');
   if (!control || reducedMotion.matches) return;
   const isFolder = control.matches('.cover-folder, .project-folder');
   playMotion(control, [

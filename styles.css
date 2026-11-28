@@ -423,23 +423,43 @@ main {
   border-radius:5px;
 }
 
+/* Four project shortcuts share the Cover-to-Work selection behavior. */
 .cover-topics {
-  display:flex;
-  gap:12px;
-  margin:12px 0 10px;
-  flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:16px 0 14px;
+  max-width:470px;
 }
-
-.cover-topics button {
-  padding:0;
-  background:none;
-  color:var(--blue);
-  font-size:11px;
+.project-shortcut {
+  --shortcut-accent:var(--blue);
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;
+  padding:8px 11px;border:1px solid var(--line);border-radius:12px;
+  background:color-mix(in srgb,var(--text) 3%,var(--sheet));
+  color:var(--text);font-size:11px;font-weight:600;line-height:1.4;
+  transition:translate .25s var(--motion-ease),background-color .25s,border-color .25s,box-shadow .25s;
 }
-
-.cover-topics button:hover {
-  text-decoration:underline;
+.project-shortcut[data-project-link="hardware"] { --shortcut-accent:var(--green); }
+.project-shortcut[data-project-link="bluetti"] { --shortcut-accent:var(--yellow); }
+.project-shortcut[data-project-link="refill"] { --shortcut-accent:var(--orange); }
+.shortcut-icon {
+  display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;
+  background:color-mix(in srgb,var(--shortcut-accent) 12%,transparent);
+  color:var(--shortcut-accent);transition:background-color .25s,scale .25s var(--motion-ease);
 }
+.shortcut-icon svg { width:15px;height:15px; }
+.project-shortcut:hover,.project-shortcut[aria-current="true"] {
+  border-color:color-mix(in srgb,var(--shortcut-accent) 45%,var(--line));
+  background:color-mix(in srgb,var(--shortcut-accent) 7%,var(--sheet));
+  box-shadow:0 4px 14px #00000012,inset 0 1px 0 #ffffff06;
+}
+.project-shortcut:hover { translate:0 -2px; }
+.project-shortcut:hover .shortcut-icon { scale:1.06; }
+.project-shortcut:focus-visible { outline:2px solid var(--shortcut-accent);outline-offset:3px; }
+html[data-theme="light"] .project-shortcut[data-project-link="hardware"] { --shortcut-accent:#34752b; }
+html[data-theme="light"] .project-shortcut[data-project-link="bluetti"] { --shortcut-accent:#8c7019; }
+html[data-theme="light"] .project-shortcut[data-project-link="refill"] { --shortcut-accent:#b9512d; }
 
 .cover-bio>p {
   font-size:12px;
@@ -1925,8 +1945,8 @@ body:has(dialog[open]) {
   .cover-topics {
     margin:12px 0 8px;
   }
-  .cover-topics button {
-    font-size:10px;
+  .cover-topics .project-shortcut {
+    font-size:10px;gap:8px;padding:8px 9px;
   }
   .cover-bio>p {
     font-size:11px;
@@ -2470,7 +2490,7 @@ body, .sheet, .page-nav, dialog, .process-panel, .catalog-item {
 
 .theme-toggle, .copy-button, .name-sticker, .small-link, .write-button,
 .process-controls button, .process-tabs button, .dialog-pagination button,
-.dialog-toolbar button, .cover-topics button {
+.dialog-toolbar button, .project-shortcut {
   position:relative;
 }
 
