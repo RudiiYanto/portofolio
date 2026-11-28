@@ -1707,6 +1707,11 @@ body:has(dialog[open]) {
   transform:scaleX(1.23);
   transform-origin:left;
   width:81.3%;
+  /* Sharper outline without changing the lettering or its layout. */
+  -webkit-text-stroke-width:clamp(1.15px,.105vw,1.5px);
+  -webkit-text-stroke-color:color-mix(in srgb,var(--blue) 88%,var(--text));
+  text-rendering:geometricPrecision;
+  paint-order:stroke fill;
 }
 
 @media(min-width:1600px) {
