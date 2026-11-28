@@ -146,3 +146,23 @@ assert.equal(new URL(contactLink).searchParams.get('su'), 'Portfolio Inquiry - R
 assert.equal(new URL(contactLink).searchParams.get('to'), 'rudiyantozone@gmail.com');
 assert(script.includes("document.getElementById('discuss-project').href = gmailComposeUrl(`Project Discussion - ${project.title}`)"));
 console.log('PASS: Gmail compose recipient, general subject, project subjects and URL encoding.');
+
+// Browser restrictions must not suppress ordinary copy, zoom, or navigation.
+const restrictionEvents = new Map();
+const restrictedImage = { draggable: true };
+const restrictionContext = { document: {
+  addEventListener(name, handler) { restrictionEvents.set(name, handler); },
+  querySelectorAll() { return [restrictedImage]; }
+} };
+new Script(script.slice(script.indexOf('function isRestrictedPageShortcut('))).runInNewContext(restrictionContext);
+for (const event of [{key:'F12'}, {key:'I',ctrlKey:true,shiftKey:true}, {key:'J',ctrlKey:true,shiftKey:true}, {key:'i',metaKey:true,altKey:true}, {key:'u',ctrlKey:true}, {key:'s',metaKey:true}]) {
+  assert(restrictionContext.isRestrictedPageShortcut(event));
+}
+for (const event of [{key:'c',ctrlKey:true}, {key:'c',metaKey:true}, {key:'+',ctrlKey:true}, {key:'Tab'}, {key:'Escape'}, {key:'ArrowRight'}]) {
+  assert(!restrictionContext.isRestrictedPageShortcut(event));
+}
+let contextPrevented = false;
+restrictionEvents.get('contextmenu')({preventDefault() { contextPrevented = true; }});
+assert(contextPrevented);
+assert.equal(restrictedImage.draggable, false);
+console.log('PASS: Context menu and inspection shortcuts restricted; normal copy, zoom, and keyboard navigation preserved.');

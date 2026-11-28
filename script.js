@@ -556,3 +556,29 @@ reducedMotion.addEventListener('change', event => {
   });
 });
 updateNavigation();
+
+// Interface deterrents only: public HTML and assets are still downloadable.
+// Keep normal text selection, keyboard navigation, and Copy Email available.
+function isRestrictedPageShortcut(event) {
+  const key = event.key.toLowerCase();
+  const modifier = event.ctrlKey || event.metaKey;
+  const inspect = key === 'f12'
+    || (event.ctrlKey && event.shiftKey && ['i', 'j', 'c', 'k'].includes(key))
+    || (event.metaKey && event.altKey && ['i', 'j', 'c', 'k', 'u'].includes(key));
+  const sourceOrSave = modifier && ['u', 's'].includes(key);
+  return Boolean(inspect || sourceOrSave);
+}
+
+function installInterfaceRestrictions() {
+  document.addEventListener('contextmenu', event => event.preventDefault(), { capture: true });
+  document.addEventListener('keydown', event => {
+    if (!isRestrictedPageShortcut(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, { capture: true });
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest?.('img, svg')) event.preventDefault();
+  }, { capture: true });
+  document.querySelectorAll('img').forEach(image => { image.draggable = false; });
+}
+installInterfaceRestrictions();

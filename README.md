@@ -15,3 +15,7 @@ Publish index.html, styles.css, script.js, assets/, and the images referenced by
 ## Checks
 
 Run `node check.mjs` and `node demos/check.mjs`. Legacy standalone demos remain separate from the portfolio’s project navigation.
+
+## Interface restrictions
+
+The page suppresses the context menu, image dragging, and common Inspect, View Source, and Save Page shortcuts when the browser allows the event to be canceled. Normal selection, copying contact text, Copy Email, zoom, and keyboard navigation remain available. These are browser interaction deterrents, not access controls: public HTML, assets, and this public repository can still be downloaded, and browsers may reserve shortcuts or offer other ways to inspect a page. No credentials or private data should be placed in the published files.
